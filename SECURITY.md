@@ -1,8 +1,5 @@
 # Security policy
 
-This repository holds a static page. The product is [tableurdb/tableurdb](https://github.com/tableurdb/tableurdb), with its own [security policy](https://github.com/tableurdb/tableurdb/blob/main/SECURITY.md).
+Report a vulnerability in this page privately through GitHub: [report a vulnerability](https://github.com/tableurdb/tableurdb.github.io/security/advisories/new). Do not open a public issue.
 
-Report a vulnerability privately through GitHub, and do not open a public issue:
-
-- in this page: [report a vulnerability](https://github.com/tableurdb/tableurdb.github.io/security/advisories/new);
-- in the product: [report a vulnerability](https://github.com/tableurdb/tableurdb/security/advisories/new).
+The product is [tableurdb/tableurdb](https://github.com/tableurdb/tableurdb). A vulnerability in it goes to its own form, given in its [security policy](https://github.com/tableurdb/tableurdb/blob/main/SECURITY.md).
