@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="AnyGridDB is an open-source spreadsheet interface on the SQL tables you already run. Every change is kept: who made it, when, and why."
+    />
+    <meta name="theme-color" content="#1f3fae" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>AnyGridDB</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <img src="icon.svg" width="28" height="28" alt="" />
+          AnyGridDB
+        </a>
+        <nav class="nav" aria-label="Site">
+          <a href="#try">Try it</a>
+          <a href="https://github.com/ngsanogo/anygriddb">Source</a>
+          <a href="https://github.com/ngsanogo/anygriddb/releases/latest"
+            >Release</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="wrap">
+      <section class="hero">
+        <h1>Edit SQL tables like a spreadsheet, and keep every change.</h1>
+        <p class="lede">
+          Open source, MIT, self-hosted, with no paid feature. On AnyGridDB’s
+          own PostgreSQL, or on the database you already run: PostgreSQL, MySQL,
+          MariaDB, SQL Server, or Oracle.
+        </p>
+        <p class="actions">
+          <a class="button" href="#try">Try it on your machine</a>
+          <a
+            class="button button-secondary"
+            href="https://github.com/ngsanogo/anygriddb/blob/main/docs/operations.md#install"
+            >Install a release</a
+          >
+        </p>
+      </section>
+
+      <figure class="sheet shot">
+        <img
+          src="images/grid.png"
+          width="2880"
+          height="1800"
+          alt="The Samples grid of a made-up water-quality base: each sample, the day it was taken, and its verdict."
+        />
+        <figcaption>
+          A made-up water-quality base. Filters, sorts, groups, and formulas run
+          in the database that holds the rows.
+        </figcaption>
+      </figure>
+
+      <section class="section" aria-labelledby="keep">
+        <h2 id="keep">What you can do</h2>
+        <ul class="facts">
+          <li class="sheet">
+            <strong>Edit rows in a grid</strong>
+            Filters, sorts, groups, and formulas run in the database that holds
+            the rows.
+          </li>
+          <li class="sheet">
+            <strong>Keep every change</strong>
+            A row’s history says who changed what, when, through what, and why.
+            An earlier value is put back as a new change.
+          </li>
+          <li class="sheet">
+            <strong>Review, lock, and sign</strong>
+            Each table has a circuit of states. AnyGridDB refuses a change to a
+            sealed row.
+          </li>
+          <li class="sheet">
+            <strong>Leave the data where it is</strong>
+            AnyGridDB reads a database you already run, and does not change the
+            definition of a table it finds there.
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="signed">
+        <h2 id="signed">A signed row stays signed</h2>
+        <figure class="sheet shot">
+          <img
+            src="images/signed-row.png"
+            width="2560"
+            height="1440"
+            alt="A signed row: its state, who signed it, when, and what the signature means, above its fields and its history."
+          />
+          <figcaption>
+            The signature stays on the row, with who signed it, when, and the
+            meaning they gave.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="try" aria-labelledby="try-heading">
+        <h2 id="try-heading">Try it</h2>
+        <div class="sheet try">
+          <p>
+            One command, with Docker Engine and Compose (2.26+). It starts an
+            instance on your own machine and fills it with made-up bases.
+          </p>
+          <pre><code>curl -fsSL \
+  https://github.com/ngsanogo/anygriddb/releases/latest/download/anygriddb-demo.yml |
+  docker compose -f - run --rm -T demo</code></pre>
+          <p class="muted">
+            Sign in at
+            <code>https://localhost:3000</code>. The browser warns of the
+            certificate, which the instance made itself. To remove all of it:
+            <code>docker compose -p anygriddb-demo down --volumes</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="who">
+        <h2 id="who">Who it is for</h2>
+        <p>
+          A team that shares data it must answer for, and that has outgrown a
+          spreadsheet.
+        </p>
+        <p class="muted">
+          AnyGridDB is at 0.x: a minor version may ask a step of an operator,
+          which the
+          <a href="https://github.com/ngsanogo/anygriddb/blob/main/CHANGELOG.md"
+            >changelog</a
+          >
+          says first. No third party has audited its security. Evaluate it
+          yourself before trusting it with regulated or sensitive data. Whoever
+          runs an instance stays responsible for their own regulatory
+          obligations.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="docs">
+        <h2 id="docs">Docs</h2>
+        <ul class="docs">
+          <li>
+            <a
+              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/guide.md"
+              >Using AnyGridDB</a
+            >
+            <span>Edit, review, share, import.</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/operations.md"
+              >Operating AnyGridDB</a
+            >
+            <span>Install, upgrade, backup, a PostgreSQL of your own.</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/sources.md"
+              >Connect a database you already run</a
+            >
+            <span>PostgreSQL, MySQL, MariaDB, SQL Server, Oracle.</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/mcp.md"
+              >An assistant you run</a
+            >
+            <span>The same rows, through the MCP server.</span>
+          </li>
+          <li>
+            <a href="https://github.com/ngsanogo/anygriddb/blob/main/SECURITY.md"
+              >Security</a
+            >
+            <span>How to report a vulnerability.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          <a href="https://github.com/ngsanogo/anygriddb/blob/main/LICENSE"
+            >MIT License</a
+          >. Copyright (c) 2026 Issa Sanogo.
+        </p>
+        <p>
+          PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, Oracle, and the
+          other product names on this page belong to their owners. They are used
+          only to say what AnyGridDB connects to. AnyGridDB is not affiliated
+          with any of them.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
