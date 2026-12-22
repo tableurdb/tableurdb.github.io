@@ -4,16 +4,46 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
-      name="description"
-      content="AnyGridDB is an open-source spreadsheet interface on the SQL tables you already run. Every change is kept: who made it, when, and why."
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
     />
+    <title>TableurDB: the spreadsheet that keeps track of every change</title>
+    <meta
+      name="description"
+      content="Edit SQL tables like a spreadsheet, and keep every change: who made it, when and why, who reviewed the row, and who signed it. Open source, MIT, self-hosted."
+    />
+    <link rel="canonical" href="https://tableurdb.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tableurdb.github.io/" />
+    <meta property="og:title" content="TableurDB" />
+    <meta
+      property="og:description"
+      content="The spreadsheet that keeps track of every change, on the databases you already run."
+    />
+    <meta
+      property="og:image"
+      content="https://tableurdb.github.io/images/preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The history of one row: a value corrected with its reason, then submitted, locked and signed."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1f3fae" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="fonts/ibm-plex-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="styles.css" />
-    <title>AnyGridDB</title>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -21,120 +51,213 @@
       <div class="wrap">
         <a class="brand" href="./">
           <img src="icon.svg" width="28" height="28" alt="" />
-          AnyGridDB
+          TableurDB
         </a>
-        <nav class="nav" aria-label="Site">
+        <nav aria-label="Site">
           <a href="#try">Try it</a>
-          <a href="https://github.com/ngsanogo/anygriddb">Source</a>
-          <a href="https://github.com/ngsanogo/anygriddb/releases/latest"
-            >Release</a
-          >
+          <a href="#docs">Docs</a>
+          <a href="https://github.com/tableurdb/tableurdb">GitHub</a>
         </nav>
       </div>
     </header>
 
-    <main id="content" class="wrap">
-      <section class="hero">
-        <h1>Edit SQL tables like a spreadsheet, and keep every change.</h1>
-        <p class="lede">
-          Open source, MIT, self-hosted, with no paid feature. On AnyGridDB’s
-          own PostgreSQL, or on the database you already run: PostgreSQL, MySQL,
-          MariaDB, SQL Server, or Oracle.
-        </p>
-        <p class="actions">
-          <a class="button" href="#try">Try it on your machine</a>
-          <a
-            class="button button-secondary"
-            href="https://github.com/ngsanogo/anygriddb/blob/main/docs/operations.md#install"
-            >Install a release</a
-          >
-        </p>
-      </section>
+    <main id="content">
+      <section class="wrap hero">
+        <div class="pitch">
+          <h1>Edit SQL tables like a spreadsheet, and keep every change.</h1>
+          <p class="lede">
+            Who made it, when and why, who reviewed the row, and who signed it.
+            On TableurDB’s own PostgreSQL, or on the database you already run:
+            PostgreSQL, MySQL, MariaDB, SQL Server, or Oracle.
+          </p>
+          <p class="actions">
+            <a class="button" href="#try">Try it on your machine</a>
+            <a
+              class="button button-secondary"
+              href="https://github.com/tableurdb/tableurdb/blob/main/docs/operations.md#install"
+              >Install a release</a
+            >
+          </p>
+          <p class="terms">
+            Open source, MIT, self-hosted, with no paid feature.
+          </p>
+        </div>
 
-      <figure class="sheet shot">
-        <img
-          src="images/grid.png"
-          width="2880"
-          height="1800"
-          alt="The Samples grid of a made-up water-quality base: each sample, the day it was taken, and its verdict."
-        />
-        <figcaption>
-          A made-up water-quality base. Filters, sorts, groups, and formulas run
-          in the database that holds the rows.
-        </figcaption>
-      </figure>
-
-      <section class="section" aria-labelledby="keep">
-        <h2 id="keep">What you can do</h2>
-        <ul class="facts">
-          <li class="sheet">
-            <strong>Edit rows in a grid</strong>
-            Filters, sorts, groups, and formulas run in the database that holds
-            the rows.
-          </li>
-          <li class="sheet">
-            <strong>Keep every change</strong>
-            A row’s history says who changed what, when, through what, and why.
-            An earlier value is put back as a new change.
-          </li>
-          <li class="sheet">
-            <strong>Review, lock, and sign</strong>
-            Each table has a circuit of states. AnyGridDB refuses a change to a
-            sealed row.
-          </li>
-          <li class="sheet">
-            <strong>Leave the data where it is</strong>
-            AnyGridDB reads a database you already run, and does not change the
-            definition of a table it finds there.
-          </li>
-        </ul>
-      </section>
-
-      <section class="section" aria-labelledby="signed">
-        <h2 id="signed">A signed row stays signed</h2>
-        <figure class="sheet shot">
-          <img
-            src="images/signed-row.png"
-            width="2560"
-            height="1440"
-            alt="A signed row: its state, who signed it, when, and what the signature means, above its fields and its history."
-          />
+        <figure class="page">
+          <div class="page-row">
+            <span class="page-date">Sample</span>
+            <p class="page-what">
+              <strong>W-0039</strong>
+              <span class="chip chip-signed">Signed</span>
+            </p>
+          </div>
+          <ol>
+            <li class="page-row">
+              <time class="page-date" datetime="2026-12-14T09:12"
+                >14 Dec, 09:12</time
+              >
+              <p class="page-what">
+                <strong>Ada</strong> created the row
+                <span class="change">Nitrates: <ins>87.6 mg/L</ins></span>
+              </p>
+            </li>
+            <li class="page-row">
+              <time class="page-date" datetime="2026-12-14T11:40"
+                >14 Dec, 11:40</time
+              >
+              <p class="page-what">
+                <strong>Ada</strong> edited it
+                <span class="change"
+                  >Nitrates: <del>87.6</del> → <ins>37.6 mg/L</ins></span
+                >
+                <span class="reason">Reason: misread on the bench sheet</span>
+              </p>
+            </li>
+            <li class="page-row">
+              <time class="page-date" datetime="2026-12-14T11:42"
+                >14 Dec, 11:42</time
+              >
+              <p class="page-what"><strong>Ada</strong> submitted it</p>
+            </li>
+            <li class="page-row">
+              <time class="page-date" datetime="2026-12-15T15:05"
+                >15 Dec, 15:05</time
+              >
+              <p class="page-what"><strong>Grace</strong> locked it</p>
+            </li>
+            <li class="page-row">
+              <time class="page-date" datetime="2026-12-16T10:20"
+                >16 Dec, 10:20</time
+              >
+              <p class="page-what">
+                <strong>Alan</strong> signed it
+                <span class="reason">“Results approved”</span>
+              </p>
+            </li>
+          </ol>
           <figcaption>
-            The signature stays on the row, with who signed it, when, and the
-            meaning they gave.
+            What TableurDB keeps of one row, on made-up data. Signed, the row is
+            sealed: a change to it is refused.
           </figcaption>
         </figure>
       </section>
 
-      <section class="section" id="try" aria-labelledby="try-heading">
-        <h2 id="try-heading">Try it</h2>
-        <div class="sheet try">
-          <p>
-            One command, with Docker Engine and Compose (2.26+). It starts an
-            instance on your own machine and fills it with made-up bases.
-          </p>
-          <pre><code>curl -fsSL \
-  https://github.com/ngsanogo/anygriddb/releases/latest/download/anygriddb-demo.yml |
-  docker compose -f - run --rm -T demo</code></pre>
-          <p class="muted">
-            Sign in at
-            <code>https://localhost:3000</code>. The browser warns of the
-            certificate, which the instance made itself. To remove all of it:
-            <code>docker compose -p anygriddb-demo down --volumes</code>.
-          </p>
-        </div>
+      <section class="wrap" aria-labelledby="work">
+        <h2 id="work">A spreadsheet to work in</h2>
+        <figure class="shot">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="images/grid-narrow.webp"
+              width="1140"
+              height="1100"
+            />
+            <img
+              src="images/grid.webp"
+              srcset="images/grid-1200.webp 1200w, images/grid.webp 2160w"
+              sizes="(max-width: 1120px) calc(100vw - 32px), 1088px"
+              width="2160"
+              height="1350"
+              alt="A grid of water samples grouped by verdict: each sample, the day it was taken, and what was measured. One value above the limit stands out in red."
+            />
+          </picture>
+          <figcaption>
+            Filters, sorts, groups, and formulas run in the database that holds
+            the rows.
+          </figcaption>
+        </figure>
+
+        <dl class="facts">
+          <div>
+            <dt>Put an earlier value back</dt>
+            <dd>
+              A row’s history says who changed what, when, through what, and
+              why. Putting a value back is a new change, kept like the others.
+            </dd>
+          </div>
+          <div>
+            <dt>Show each person their rows and fields</dt>
+            <dd>
+              The same rules hold on the grid, on an export, and on the API.
+            </dd>
+          </div>
+          <div>
+            <dt>Leave the data where it is</dt>
+            <dd>
+              TableurDB reads a database you already run, and does not change
+              the definition of a table it finds there.
+            </dd>
+          </div>
+          <div>
+            <dt>Call the same rows from elsewhere</dt>
+            <dd>From a REST API, or from an assistant you run.</dd>
+          </div>
+        </dl>
       </section>
 
-      <section class="section" aria-labelledby="who">
-        <h2 id="who">Who it is for</h2>
+      <section class="wrap" aria-labelledby="review">
+        <h2 id="review">You decide how a row is reviewed</h2>
         <p>
-          A team that shares data it must answer for, and that has outgrown a
-          spreadsheet.
+          Each table has a circuit: the states a row goes through, who may take
+          each step, and what the step asks for: fields filled in, a reason,
+          someone else, or a signature.
         </p>
-        <p class="muted">
-          AnyGridDB is at 0.x: a minor version may ask a step of an operator,
-          which the
-          <a href="https://github.com/ngsanogo/anygriddb/blob/main/CHANGELOG.md"
+        <figure class="shot">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="images/circuit-narrow.webp"
+              width="1200"
+              height="490"
+            />
+            <img
+              src="images/circuit.webp"
+              width="1730"
+              height="490"
+              loading="lazy"
+              alt="The circuit of a table: four states, Draft, Submitted, Locked and Signed. Rows change and are deleted in the first two; the last two are sealed."
+            />
+          </picture>
+          <figcaption>
+            Four states of the water samples: a row may change until it is
+            locked.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap" id="try" aria-labelledby="try-heading">
+        <h2 id="try-heading">Try it on your machine</h2>
+        <p>
+          One command, with Docker Engine and Compose (2.26+). It starts an
+          instance, fills it with made-up bases, the water samples above among
+          them, and says how to sign in.
+        </p>
+        <pre
+          tabindex="0"
+          aria-label="The command to run"
+        ><code>curl -fsSL https://github.com/tableurdb/tableurdb/releases/latest/download/tableurdb-demo.yml |
+  docker compose -f - run --rm -T demo</code></pre>
+        <p>
+          Then open <code>https://localhost:3000</code>. The browser warns of
+          the certificate, which the instance made itself.
+        </p>
+        <p>To remove all of it:</p>
+        <pre
+          tabindex="0"
+          aria-label="The command that removes it"
+        ><code>docker compose -p tableurdb-demo down --volumes</code></pre>
+      </section>
+
+      <section class="wrap" aria-labelledby="who">
+        <h2 id="who">Before you rely on it</h2>
+        <p>
+          TableurDB is for a team that shares data it must answer for, and that
+          has outgrown a spreadsheet.
+        </p>
+        <p>
+          It is at 0.x: a minor version may ask a step of an operator, which the
+          <a
+            href="https://github.com/tableurdb/tableurdb/blob/main/CHANGELOG.md"
             >changelog</a
           >
           says first. No third party has audited its security. Evaluate it
@@ -144,42 +267,49 @@
         </p>
       </section>
 
-      <section class="section" aria-labelledby="docs">
-        <h2 id="docs">Docs</h2>
+      <section class="wrap" id="docs" aria-labelledby="docs-heading">
+        <h2 id="docs-heading">Docs</h2>
         <ul class="docs">
           <li>
             <a
-              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/guide.md"
-              >Using AnyGridDB</a
+              href="https://github.com/tableurdb/tableurdb/blob/main/docs/guide.md"
+              >Using TableurDB</a
             >
-            <span>Edit, review, share, import.</span>
+            <span>Edit, review, share, import</span>
           </li>
           <li>
             <a
-              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/operations.md"
-              >Operating AnyGridDB</a
+              href="https://github.com/tableurdb/tableurdb/blob/main/docs/operations.md"
+              >Operating TableurDB</a
             >
-            <span>Install, upgrade, backup, a PostgreSQL of your own.</span>
+            <span>Install, upgrade, backup, a PostgreSQL of your own</span>
           </li>
           <li>
             <a
-              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/sources.md"
-              >Connect a database you already run</a
+              href="https://github.com/tableurdb/tableurdb/blob/main/docs/sources.md"
+              >Connecting a database you already run</a
             >
-            <span>PostgreSQL, MySQL, MariaDB, SQL Server, Oracle.</span>
+            <span>PostgreSQL, MySQL, MariaDB, SQL Server, Oracle</span>
           </li>
           <li>
             <a
-              href="https://github.com/ngsanogo/anygriddb/blob/main/docs/mcp.md"
-              >An assistant you run</a
+              href="https://github.com/tableurdb/tableurdb/blob/main/docs/mcp.md"
+              >Connecting an assistant you run</a
             >
-            <span>The same rows, through the MCP server.</span>
+            <span>The same rows, through the MCP server</span>
           </li>
           <li>
-            <a href="https://github.com/ngsanogo/anygriddb/blob/main/SECURITY.md"
+            <a
+              href="https://github.com/tableurdb/tableurdb/blob/main/SECURITY.md"
               >Security</a
             >
-            <span>How to report a vulnerability.</span>
+            <span>What protects an instance, and how to report a flaw</span>
+          </li>
+          <li>
+            <a href="https://github.com/tableurdb/tableurdb/releases/latest"
+              >Latest release</a
+            >
+            <span>What changed, and the files to install</span>
           </li>
         </ul>
       </section>
@@ -188,14 +318,15 @@
     <footer class="site-footer">
       <div class="wrap">
         <p>
-          <a href="https://github.com/ngsanogo/anygriddb/blob/main/LICENSE"
+          <a href="https://github.com/tableurdb/tableurdb/blob/main/LICENSE"
             >MIT License</a
-          >. Copyright (c) 2026 Issa Sanogo.
+          >. Copyright (c) 2026 Issa Sanogo. This page sets no cookie and
+          measures nobody.
         </p>
         <p>
           PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, Oracle, and the
           other product names on this page belong to their owners. They are used
-          only to say what AnyGridDB connects to. AnyGridDB is not affiliated
+          only to say what TableurDB connects to. TableurDB is not affiliated
           with any of them.
         </p>
       </div>

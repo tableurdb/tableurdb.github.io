@@ -1,5 +1,5 @@
 # Security policy
 
-This repository is the public site of AnyGridDB. The product itself is [ngsanogo/anygriddb](https://github.com/ngsanogo/anygriddb).
+This repository holds a static page. The product is [tableurdb/tableurdb](https://github.com/tableurdb/tableurdb), with its own [security policy](https://github.com/tableurdb/tableurdb/blob/main/SECURITY.md).
 
-Please report (suspected) security vulnerabilities privately through GitHub: [report a vulnerability](https://github.com/ngsanogo/anygriddb/security/advisories/new). Do not open a public issue.
+Report a vulnerability of either privately through GitHub: [report a vulnerability](https://github.com/tableurdb/tableurdb/security/advisories/new). Do not open a public issue.

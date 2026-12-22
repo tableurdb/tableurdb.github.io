@@ -30,11 +30,10 @@ jobs:
           persist-credentials: false
 
       - name: Assemble
-        run: |
-          mkdir _site
-          cp index.html styles.css icon.svg favicon.ico apple-touch-icon.png LICENSE _site/
-          cp -R fonts images _site/
-          touch _site/.nojekyll
+        run: scripts/assemble.sh
+
+      - name: Check
+        run: node scripts/check.mjs _site
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

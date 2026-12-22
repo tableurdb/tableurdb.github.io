@@ -1,5 +1,7 @@
-# AnyGridDB
+# TableurDB's site
 
-The public site of [AnyGridDB](https://github.com/ngsanogo/anygriddb), published at <https://anygriddb.github.io>.
+The page at <https://tableurdb.github.io>. The product, its releases and its documentation are in [tableurdb/tableurdb](https://github.com/tableurdb/tableurdb).
 
-The product’s source, releases, and documentation live in that repository. This one holds the landing page only.
+One page of HTML and CSS, with no script, no cookie and nothing loaded from elsewhere. Open `index.html` in a browser to see it. A push to `main` checks every link, then publishes.
+
+IBM Plex is under the [SIL Open Font License](fonts/OFL.txt); the rest is under the [MIT License](LICENSE).
