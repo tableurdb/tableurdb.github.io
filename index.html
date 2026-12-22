@@ -228,24 +228,16 @@
       <section class="wrap" id="try" aria-labelledby="try-heading">
         <h2 id="try-heading">Try it on your machine</h2>
         <p>
-          One command, with Docker Engine and Compose (2.26+). It starts an
-          instance, fills it with made-up bases, the water samples above among
-          them, and says how to sign in.
+          One command, with Docker Engine and Compose, will start an instance
+          and fill it with made-up bases, the water samples above among them.
+          It comes with 0.32.0, the first release under this name, which is
+          being checked now.
         </p>
-        <pre
-          tabindex="0"
-          aria-label="The command to run"
-        ><code>curl -fsSL https://github.com/tableurdb/tableurdb/releases/latest/download/tableurdb-demo.yml |
-  docker compose -f - run --rm -T demo</code></pre>
         <p>
-          Then open <code>https://localhost:3000</code>. The browser warns of
-          the certificate, which the instance made itself.
+          <a href="https://github.com/tableurdb/tableurdb/releases"
+            >See the releases</a
+          >
         </p>
-        <p>To remove all of it:</p>
-        <pre
-          tabindex="0"
-          aria-label="The command that removes it"
-        ><code>docker compose -p tableurdb-demo down --volumes</code></pre>
       </section>
 
       <section class="wrap" aria-labelledby="who">
