@@ -176,6 +176,11 @@ function link(target, page) {
   return `https://github.com/${repository}/${kind}/${ref}/${path}${anchor ? `#${anchor}` : ""}`;
 }
 
+/** A link named after its file is named after its page here. */
+const titleOf = (address) =>
+  pages.find(({ path }) => address.split("#")[0] === `/docs/${path}/`)?.title ??
+  "the documentation";
+
 rmSync(out, { recursive: true, force: true });
 function write(path, front, body) {
   const file = join(out, path);
@@ -191,10 +196,15 @@ pages.forEach((page, order) => {
     .map(({ line, code }) =>
       code
         ? line
-        : line.replace(
-            /\]\(([^)\s]+)\)/g,
-            (_, target) => `](${link(target, page)})`,
-          ),
+        : line
+            .replace(
+              /\]\(([^)\s]+)\)/g,
+              (_, target) => `](${link(target, page)})`,
+            )
+            .replace(
+              /\[`?[\w/-]+\.md`?\]\((\/docs\/[^)]*)\)/g,
+              (_, address) => `[${titleOf(address)}](${address})`,
+            ),
     )
     .join("\n");
   write(
