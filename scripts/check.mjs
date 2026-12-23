@@ -1,11 +1,11 @@
-// node scripts/check.mjs [folder]: the built site holds together. Every
+// node scripts/check.mjs: the site built in dist/ holds together. Every
 // file, anchor and address its pages name is there; each page has one
 // heading, a title and a description of its own, and its other language; the
 // product's former name is nowhere but where the guide tells how to leave it.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const root = process.argv[2] ?? "dist";
+const root = new URL("../dist", import.meta.url).pathname;
 const home = "https://tableurdb.github.io";
 const wrong = [];
 
