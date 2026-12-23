@@ -18,9 +18,15 @@ next:
 Elles démarrent quand une ligne est ajoutée, modifiée, supprimée ou remplit une
 condition, quand un formulaire est envoyé, un bouton pressé, un webhook reçu, ou
 à heure fixe. Elles écrivent des lignes, envoient un email, préviennent
-quelqu’un, publient dans Slack ou Teams, ou appellent une adresse HTTPS.
-Ajoutez des conditions et des boucles, ou un script si votre administrateur les
-autorise.
+quelqu’un, publient dans Slack ou Teams, ou appellent une adresse HTTPS, avec
+une clé gardée scellée. Ajoutez des conditions et des boucles, ou un script si
+votre administrateur les autorise.
+
+Essayez une automatisation avant de l’activer : elle dit, étape par étape, ce
+qui réussirait et ce qui échouerait, sans rien écrire ni envoyer. Chaque
+exécution est gardée 30 jours, avec le résultat de chaque étape.
+
+[Comment lancer une automatisation (en anglais)](/docs/guide/#run-an-automation)
 
 ![Une automatisation : quand le verdict d’un échantillon change, deux personnes sont prévenues.](shot:automation)
 

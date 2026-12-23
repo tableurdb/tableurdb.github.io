@@ -41,6 +41,8 @@ or keep the highest value measured there. The link opens the row it names.
 94 functions, checked as you write. The database computes them, so a filter or
 a sort on a formula reads the whole table, not the rows on the screen.
 
+[The 94 functions, each with an example](/docs/formulas/)
+
 ![A stock table where a formula ticks the products to reorder, and a rule paints their stock in yellow.](shot:formulas "The last column is a formula: the stock is under its reorder point.")
 
 ## Bring your files, take them back

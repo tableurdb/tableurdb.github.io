@@ -44,6 +44,8 @@ qu’il nomme.
 un filtre ou un tri sur une formule porte donc sur toute la table, pas sur les
 lignes affichées.
 
+[Les 94 fonctions, chacune avec un exemple (en anglais)](/docs/formulas/)
+
 ![Une table de stock où une formule coche les produits à commander, et une règle colore leur stock en jaune.](shot:formulas "La dernière colonne est une formule : le stock est sous le seuil de commande.")
 
 ## Apportez vos fichiers, reprenez-les

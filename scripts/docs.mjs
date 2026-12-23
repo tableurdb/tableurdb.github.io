@@ -15,7 +15,7 @@ const out = "src/generated";
  */
 const guides = [
   { from: "docs/guide.md", to: "guide", group: "use" },
-  { from: "docs/formulas.md", to: "formulas", group: "use", optional: true },
+  { from: "docs/formulas.md", to: "formulas", group: "use" },
   {
     from: "docs/operations.md",
     to: "operations",
@@ -108,7 +108,6 @@ const places = new Map();
 for (const guide of guides) {
   const answer = await ask(raw(guide.from));
   if (!answer) {
-    if (guide.optional) continue;
     throw new Error(`${guide.from} is not in ${ref}`);
   }
   const lines = linesOf(await answer.text());
@@ -252,8 +251,16 @@ const versions = (await (await ask(`${api}/releases?per_page=100`)).json())
   }));
 mkdirSync(join(out, "releases"), { recursive: true });
 for (const { body, ...front } of versions) {
-  // The notes' own title would be a second one on the page.
-  write(`releases/${front.tag}.md`, front, body.replace(/^# .*\n/, ""));
+  // The notes' own title would be a second one on the page. They are a tag's
+  // message, plain text: a kind of change alone on its line is a heading.
+  const notes = body
+    .replaceAll("\r\n", "\n")
+    .replace(/^(?:# .*|TableurDB [\d.]+)\n+/, "")
+    .replace(
+      /^(Breaking|Security|Added|Changed|Deprecated|Removed|Fixed)\n/gm,
+      "\n## $1\n\n",
+    );
+  write(`releases/${front.tag}.md`, front, notes);
 }
 writeFileSync(join(out, "source.json"), `${JSON.stringify({ ref })}\n`);
 console.log(

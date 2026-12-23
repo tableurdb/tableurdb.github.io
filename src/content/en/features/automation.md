@@ -15,8 +15,14 @@ next:
 Start when a row is added, changed, deleted or meets a condition, when a form
 is sent, a button pressed, a webhook received, or at a set time. Then write
 rows, send an email, notify people, post to Slack or Teams, or call an HTTPS
-address. Add conditions and loops, or a script if your administrator allows
-them.
+address, with a key kept sealed. Add conditions and loops, or a script if your
+administrator allows them.
+
+Try an automation before you switch it on: it says, step by step, what would
+hold and what would fail, and writes and sends nothing. Each run is kept 30 days
+with how each of its steps went.
+
+[How to run an automation](/docs/guide/#run-an-automation)
 
 ![An automation: when a sample's verdict changes, two people are told.](shot:automation)
 
