@@ -1,9 +1,45 @@
 // node scripts/check.mjs [folder]: every file, anchor and address the page
 // names is there. An address is asked three times before it is said missing.
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = process.argv[2] ?? ".";
+const repository = realpathSync(
+  resolve(dirname(fileURLToPath(import.meta.url)), ".."),
+);
+
+function inside(root, asked) {
+  const path = resolve(root, asked);
+  const rel = relative(root, path);
+  if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return null;
+  return path;
+}
+
+function folderOf(asked) {
+  try {
+    const real = realpathSync(resolve(repository, asked));
+    if (!inside(repository, real) || !statSync(real).isDirectory()) return null;
+    return real;
+  } catch {
+    return null;
+  }
+}
+
+function present(root, name) {
+  const path = inside(root, name);
+  if (!path || !existsSync(path)) return false;
+  try {
+    return Boolean(inside(root, realpathSync(path)));
+  } catch {
+    return false;
+  }
+}
+
+const root = folderOf(process.argv[2] ?? ".");
+if (!root) {
+  console.error("The folder to check is a directory of this repository.");
+  process.exit(1);
+}
 const home = "https://tableurdb.github.io/";
 const page = readFileSync(join(root, "index.html"), "utf8");
 const css = readFileSync(join(root, "styles.css"), "utf8");
@@ -25,7 +61,7 @@ for (const name of named) {
   }
   const local = name.startsWith(home) ? name.slice(home.length) : name;
   if (/^https?:/.test(local) || !/^[\w./-]*$/.test(local)) continue;
-  if (local.includes(".") && !existsSync(join(root, local))) missing.push(name);
+  if (local.includes(".") && !present(root, local)) missing.push(name);
 }
 
 const addresses = new Set(
