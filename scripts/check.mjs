@@ -16,8 +16,15 @@ function inside(root, asked) {
 }
 
 function folderOf(asked) {
+  const folder =
+    asked === undefined || asked === "."
+      ? repository
+      : asked === "_site"
+        ? join(repository, "_site")
+        : null;
+  if (!folder) return null;
   try {
-    const real = realpathSync(resolve(repository, asked));
+    const real = realpathSync(folder);
     if (!inside(repository, real) || !statSync(real).isDirectory()) return null;
     return real;
   } catch {
@@ -35,7 +42,7 @@ function present(root, name) {
   }
 }
 
-const root = folderOf(process.argv[2] ?? ".");
+const root = folderOf(process.argv[2]);
 if (!root) {
   console.error("The folder to check is a directory of this repository.");
   process.exit(1);
