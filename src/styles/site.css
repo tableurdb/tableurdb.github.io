@@ -563,6 +563,12 @@ figcaption {
   line-height: 1.3;
 }
 
+/* Release notes hold addresses and digests longer than a phone is wide. */
+.entry-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .entry-body > :last-child,
 .entry > p {
   margin-bottom: 0;
