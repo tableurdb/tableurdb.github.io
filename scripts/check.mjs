@@ -138,7 +138,9 @@ await Promise.all(
 );
 
 if (wrong.length > 0) {
-  console.error(wrong.sort().join("\n"));
+  console.error(
+    wrong.sort((one, other) => one.localeCompare(other, "en")).join("\n"),
+  );
   process.exit(1);
 }
 console.log(

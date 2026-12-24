@@ -82,7 +82,7 @@ function linesOf(text) {
 
 const plain = (text) =>
   text
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/!?\[([^[\]]*)\]\([^()]*\)/g, "$1")
     .replace(/[`*]/g, "")
     .trim();
 
@@ -98,7 +98,9 @@ function describe(lines) {
   }
   const text = plain(paragraph.join(" ")).replace(/\s+/g, " ");
   if (text.length <= 158) return text;
-  return `${text.slice(0, 155).replace(/\s+\S*$/, "")}…`;
+  // Cut at the last space: the text holds single ones alone.
+  const start = text.slice(0, 155);
+  return `${start.slice(0, start.lastIndexOf(" "))}…`;
 }
 
 const pages = [];
@@ -264,5 +266,5 @@ for (const { body, ...front } of versions) {
 }
 writeFileSync(join(out, "source.json"), `${JSON.stringify({ ref })}\n`);
 console.log(
-  `${pages.length} pages of ${ref}, ${images.size} pictures, ${versions.length} versions.`,
+  `${pages.length} pages, ${images.size} pictures, ${versions.length} versions.`,
 );
