@@ -3,6 +3,10 @@ name: Pages
 on:
   push:
     branches: [main]
+  # Brings in the documentation and the notes of a new release.
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,11 +15,15 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
 jobs:
   deploy:
     name: deploy
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
@@ -29,11 +37,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Assemble
-        run: scripts/assemble.sh
-
-      - name: Check
-        run: node scripts/check.mjs _site
+      - name: Build and check
+        uses: ./.github/actions/build
+        with:
+          token: ${{ github.token }}
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -41,7 +48,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: _site
+          path: dist
 
       - name: Deploy
         id: deployment

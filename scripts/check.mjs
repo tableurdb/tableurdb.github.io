@@ -1,104 +1,148 @@
-// node scripts/check.mjs [folder]: every file, anchor and address the page
-// names is there. An address is asked three times before it is said missing.
-import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+// node scripts/check.mjs: the site built in dist/ holds together. Every
+// file, anchor and address its pages name is there; each page has one
+// heading, a title and a description of its own, and its other language; the
+// product's former name is nowhere but where the guide tells how to leave it.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 
-const repository = realpathSync(
-  resolve(dirname(fileURLToPath(import.meta.url)), ".."),
+const root = new URL("../dist", import.meta.url).pathname;
+const home = "https://tableurdb.github.io";
+const wrong = [];
+
+const files = readdirSync(root, { recursive: true }).map(String);
+const pages = new Map(
+  files
+    .filter((file) => file.endsWith(".html"))
+    .map((file) => {
+      const html = readFileSync(join(root, file), "utf8");
+      return [
+        file === "404.html"
+          ? "/404.html"
+          : `/${file.replace(/index\.html$/, "")}`,
+        {
+          html,
+          ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
+        },
+      ];
+    }),
 );
 
-function inside(root, asked) {
-  const path = resolve(root, asked);
-  const rel = relative(root, path);
-  if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return null;
-  return path;
-}
+const unescape = (text) =>
+  text.replaceAll("&amp;", "&").replaceAll("&#38;", "&");
+const outside = new Map();
+let named = 0;
 
-function folderOf(asked) {
-  const folder =
-    asked === undefined || asked === "."
-      ? repository
-      : asked === "_site"
-        ? join(repository, "_site")
-        : null;
-  if (!folder) return null;
-  try {
-    const real = realpathSync(folder);
-    if (!inside(repository, real) || !statSync(real).isDirectory()) return null;
-    return real;
-  } catch {
-    return null;
+function follow(name, from) {
+  const text = unescape(name);
+  if (/^(data|mailto):/.test(text)) return;
+  const url = new URL(text, `${home}${from}`);
+  if (url.origin !== home) {
+    if (url.hostname === "localhost") return;
+    url.hash = "";
+    outside.set(url.href, from);
+    return;
+  }
+  named += 1;
+  const path = decodeURIComponent(url.pathname);
+  const page = pages.get(path);
+  if (!page) {
+    const file = join(root, path);
+    if (!existsSync(file) || !statSync(file).isFile()) {
+      wrong.push(`${from}: ${name} is not there`);
+    }
+  } else if (url.hash) {
+    const id = decodeURIComponent(url.hash.slice(1));
+    if (!page.ids.has(id)) wrong.push(`${from}: ${name} has no such anchor`);
   }
 }
 
-function present(root, name) {
-  const path = inside(root, name);
-  if (!path || !existsSync(path)) return false;
-  try {
-    return Boolean(inside(root, realpathSync(path)));
-  } catch {
-    return false;
+const titles = new Map();
+for (const [path, { html }] of pages) {
+  for (const [, name] of html.matchAll(/\s(?:href|src|action)="([^"]*)"/g)) {
+    follow(name, path);
+  }
+  for (const [, set] of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    for (const entry of set.split(",")) {
+      follow(entry.trim().split(/\s+/)[0], path);
+    }
+  }
+  for (const [, name] of html.matchAll(
+    /property="og:image" content="([^"]+)"/g,
+  )) {
+    follow(name, path);
+  }
+  const headings = [...html.matchAll(/<h1[\s>]/g)].length;
+  if (headings !== 1) wrong.push(`${path}: ${headings} first headings`);
+  const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
+  if (!title) wrong.push(`${path}: no title`);
+  else if (titles.has(title)) {
+    wrong.push(`${path}: the title of ${titles.get(title)}`);
+  } else titles.set(title, path);
+  if (!/<meta name="description" content="[^"]{20,}"/.test(html)) {
+    wrong.push(`${path}: no description`);
+  }
+  if (!html.includes("Content-Security-Policy")) {
+    wrong.push(`${path}: no policy`);
+  }
+  if (/\sstyle="|\son[a-z]+="/.test(html)) {
+    wrong.push(`${path}: a style or a script its policy refuses`);
+  }
+  const translated = !path.startsWith("/docs/") && path !== "/404.html";
+  if (translated) {
+    const other = path.startsWith("/fr/") ? path.slice(3) : `/fr${path}`;
+    if (!pages.has(other)) wrong.push(`${path}: ${other} is missing`);
+    if (/anygriddb/i.test(html) && !path.endsWith("/releases/")) {
+      wrong.push(`${path}: the former name`);
+    }
   }
 }
-
-const root = folderOf(process.argv[2]);
-if (!root) {
-  console.error("The folder to check is a directory of this repository.");
-  process.exit(1);
-}
-const home = "https://tableurdb.github.io/";
-const page = readFileSync(join(root, "index.html"), "utf8");
-const css = readFileSync(join(root, "styles.css"), "utf8");
-const missing = [];
-
-const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const named = [
-  ...[...page.matchAll(/\s(?:href|src|content)="([^"]+)"/g)].map((m) => m[1]),
-  ...[...page.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((m) =>
-    m[1].split(",").map((entry) => entry.trim().split(/\s+/)[0]),
-  ),
-  ...[...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]),
-];
-for (const name of named) {
-  if (/^#[0-9a-f]{6}$/.test(name)) continue; // a colour
-  if (name.startsWith("#")) {
-    if (!ids.has(name.slice(1))) missing.push(name);
-    continue;
+for (const file of files.filter((name) => name.endsWith(".css"))) {
+  const css = readFileSync(join(root, file), "utf8");
+  for (const [, name] of css.matchAll(/url\("?([^")]+)"?\)/g)) {
+    follow(name, `/${file}`);
   }
-  const local = name.startsWith(home) ? name.slice(home.length) : name;
-  if (/^https?:/.test(local) || !/^[\w./-]*$/.test(local)) continue;
-  if (local.includes(".") && !present(root, local)) missing.push(name);
+}
+for (const [, address] of readFileSync(
+  join(root, "sitemap.xml"),
+  "utf8",
+).matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  follow(address, "/sitemap.xml");
 }
 
-const addresses = new Set(
-  [...page.matchAll(/https:\/\/[^\s"'<>]+/g)]
-    .map((m) => m[0].split("#")[0])
-    .filter((url) => !url.startsWith(home) && !url.includes("//localhost")),
-);
-async function answers(url) {
+/** Missing is what the other end says is missing, or a name nobody holds. */
+async function missing(url) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const answer = await fetch(url, {
-        method: "HEAD",
+      const { status } = await fetch(url, {
+        method: attempt === 1 ? "HEAD" : "GET",
         signal: AbortSignal.timeout(15_000),
       });
-      if (answer.ok) return true;
+      if (status < 400 || [401, 403, 429].includes(status)) return null;
+      if (status === 404 && attempt > 1) return "404";
     } catch {
       // Asked again below.
     }
-    if (attempt < 3) await new Promise((done) => setTimeout(done, 2_000));
+    if (attempt < 3) await new Promise((done) => setTimeout(done, 1_500));
   }
-  return false;
+  return "no answer";
 }
+const queue = [...outside];
 await Promise.all(
-  [...addresses].map(async (url) => {
-    if (!(await answers(url))) missing.push(url);
+  Array.from({ length: 8 }, async () => {
+    for (let next = queue.pop(); next; next = queue.pop()) {
+      const [url, from] = next;
+      const said = await missing(url);
+      if (said) wrong.push(`${from}: ${url} (${said})`);
+    }
   }),
 );
 
-if (missing.length > 0) {
-  console.error(`Not there:\n${missing.join("\n")}`);
+if (wrong.length > 0) {
+  console.error(
+    wrong.sort((one, other) => one.localeCompare(other, "en")).join("\n"),
+  );
   process.exit(1);
 }
-console.log(`${named.length} names and ${addresses.size} addresses are there.`);
+console.log(
+  `${pages.size} pages, ${named} links inside, ${outside.size} addresses outside: all there.`,
+);
