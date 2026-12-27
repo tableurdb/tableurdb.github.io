@@ -22,6 +22,13 @@ de côté.
 Non. Vous l’installez sur votre machine ou votre serveur. Il n’y a pas de service
 en ligne, ni de compte à créer chez nous.
 
+## Puis-je l’installer sans Docker ?
+
+Oui. [Podman](/docs/operations/with-podman/) lance les mêmes fichiers Compose.
+Sur une machine Linux avec systemd et sans moteur de conteneurs, TableurDB
+tourne comme un [service construit à partir de la version](/docs/operations/without-a-container/).
+On l’utilise dans un navigateur, sur n’importe quel système.
+
 ## Où sont mes données ?
 
 Dans une base PostgreSQL fournie avec TableurDB, ou dans votre propre base si vous

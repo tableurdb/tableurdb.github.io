@@ -1,8 +1,8 @@
 ---
 title: Try it, then install it
 name: Try and install
-description: Start a TableurDB demo with one command, then install it on your own server with Docker or Podman. Free, MIT licence, no account to create.
-lede: "One command opens a demo on your computer. An installation on a server takes a few more. There is no account to create, and nothing to pay."
+description: Try a demo with Compose, then install on Linux with Compose, Podman, or a systemd service. Free, MIT licence, no account to create.
+lede: "One command opens a demo on your computer. An installation on a Linux server takes a few more. People use TableurDB in a browser, on any system. There is no account to create, and nothing to pay."
 next:
   - { text: "Read the full installation guide", to: /docs/operations/install/ }
   - {
@@ -13,7 +13,9 @@ next:
 
 ## Try it on your computer
 
-You need Docker with Compose 2.26 or later. In a terminal:
+You need Compose 2.26 or later. Docker Engine is the usual engine;
+[Podman](/docs/operations/with-podman/) runs the same command. In a
+terminal:
 
 ```sh
 curl -fsSL https://github.com/tableurdb/tableurdb/releases/latest/download/tableurdb-demo.yml |
@@ -32,7 +34,10 @@ docker compose -p tableurdb-demo down --volumes
 
 The demo is not an installation. Do not keep real data in it.
 
-## Install it on a server
+On a Mac or on Windows, this demo is how you try TableurDB on the machine.
+Using an instance someone else runs needs only a browser.
+
+## Install it on a Linux server
 
 Download the release and prepare its settings:
 
@@ -61,6 +66,16 @@ docker compose exec app tableurdb install-token
 
 Open your address and enter the code. You are the administrator.
 
+Without Docker, [Podman](/docs/operations/with-podman/) runs the same
+files.
+
+## Without a container engine
+
+On a Linux machine with systemd and no container engine, TableurDB runs as
+a service built from the same release.
+[The guide](/docs/operations/without-a-container/) gives the install, the
+update, the backup and the restore.
+
 ## What machine
 
 For daily work, 2 processors and 1.5 GB of memory held ten people and two
@@ -75,4 +90,5 @@ for ARM (arm64), so a small board can run it.
 - [Backups](/docs/operations/backups/)
 - [Email and single sign-on](/docs/operations/email-and-single-sign-on-administration-or-the-environment/)
 - [Without Docker, with Podman](/docs/operations/with-podman/)
+- [Without a container](/docs/operations/without-a-container/)
 - [Update to a new version](/docs/operations/update-tableurdb/)

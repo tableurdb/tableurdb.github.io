@@ -1,8 +1,8 @@
 ---
 title: L’essayer, puis l’installer
 name: Essayer et installer
-description: Lancez une démo de TableurDB en une commande, puis installez-le sur votre serveur avec Docker ou Podman. Gratuit, licence MIT, sans compte à créer.
-lede: "Une commande ouvre une démo sur votre ordinateur. L’installation sur un serveur en demande quelques-unes de plus. Il n’y a ni compte à créer ni rien à payer."
+description: Lancez une démo avec Compose, puis installez sur Linux avec Compose, Podman ou un service systemd. Gratuit, licence MIT, sans compte à créer.
+lede: "Une commande ouvre une démo sur votre ordinateur. L’installation sur un serveur Linux en demande quelques-unes de plus. On utilise TableurDB dans un navigateur, sur n’importe quel système. Il n’y a ni compte à créer ni rien à payer."
 next:
   - {
       text: "Lire le guide complet (en anglais)",
@@ -16,7 +16,9 @@ next:
 
 ## L’essayer sur votre ordinateur
 
-Il faut Docker avec Compose 2.26 ou plus récent. Dans un terminal :
+Il faut Compose 2.26 ou plus récent. Docker Engine est le moteur habituel ;
+[Podman](/docs/operations/with-podman/) lance la même commande. Dans un
+terminal :
 
 ```sh
 curl -fsSL https://github.com/tableurdb/tableurdb/releases/latest/download/tableurdb-demo.yml |
@@ -35,7 +37,11 @@ docker compose -p tableurdb-demo down --volumes
 
 La démo n’est pas une installation. N’y gardez pas de vraies données.
 
-## L’installer sur un serveur
+Sur un Mac ou sous Windows, cette démo est la façon d’essayer TableurDB
+sur la machine. Pour utiliser une instance que quelqu’un d’autre fait
+tourner, un navigateur suffit.
+
+## L’installer sur un serveur Linux
 
 Téléchargez la version et préparez ses réglages :
 
@@ -64,6 +70,16 @@ docker compose exec app tableurdb install-token
 
 Ouvrez votre adresse et donnez le code. Vous êtes l’administrateur.
 
+Sans Docker, [Podman](/docs/operations/with-podman/) lance les mêmes
+fichiers.
+
+## Sans moteur de conteneurs
+
+Sur une machine Linux avec systemd et sans moteur de conteneurs,
+TableurDB tourne comme un service, construit à partir de la même version.
+[Le guide](/docs/operations/without-a-container/) donne l’installation, la
+mise à jour, la sauvegarde et la restauration.
+
 ## Quelle machine
 
 Au quotidien, 2 processeurs et 1,5 Go de mémoire ont tenu dix personnes et deux
@@ -80,4 +96,5 @@ Ces pages sont en anglais :
 - [Les sauvegardes](/docs/operations/backups/)
 - [L’email et l’authentification unique](/docs/operations/email-and-single-sign-on-administration-or-the-environment/)
 - [Sans Docker, avec Podman](/docs/operations/with-podman/)
+- [Sans conteneur](/docs/operations/without-a-container/)
 - [Passer à une nouvelle version](/docs/operations/update-tableurdb/)

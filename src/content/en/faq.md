@@ -21,6 +21,13 @@ anyone else. There is no paid version and no feature held back.
 No. You install it on your own machine or server. There is no online service,
 and no account to create with us.
 
+## Can I install it without Docker?
+
+Yes. [Podman](/docs/operations/with-podman/) runs the same Compose files.
+On a Linux machine with systemd and no container engine, TableurDB runs as
+a [service built from the release](/docs/operations/without-a-container/).
+People use it in a browser, on any system.
+
 ## Where is my data?
 
 In a PostgreSQL database that comes with TableurDB, or in your own database if
