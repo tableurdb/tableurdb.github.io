@@ -3,9 +3,11 @@ name: Pages
 on:
   push:
     branches: [main]
-  # Brings in the documentation and the notes of a new release.
+  # Each hour takes a change merged in the product. Each morning takes the
+  # documentation of a new release.
   schedule:
     - cron: "23 5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
     name: deploy
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       pages: write
@@ -32,15 +34,58 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
+      - name: Checkout the product
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: tableurdb/tableurdb
+          ref: main
           persist-credentials: false
 
-      - name: Build and check
-        uses: ./.github/actions/build
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          token: ${{ github.token }}
+          node-version: 26
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Latest release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="$(gh api repos/tableurdb/tableurdb/releases/latest --jq .tag_name)"
+          case "$tag" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *)
+              echo "the latest release is not a version" >&2
+              exit 1
+              ;;
+          esac
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Types
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TABLEURDB_REF: ${{ steps.release.outputs.tag }}
+        run: pnpm --filter @tableurdb/site typecheck
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TABLEURDB_REF: ${{ steps.release.outputs.tag }}
+        run: pnpm --filter @tableurdb/site build
+
+      - name: Every page holds together
+        run: pnpm --filter @tableurdb/site check:pages
+
+      - name: The addresses of other sites
+        run: pnpm --filter @tableurdb/site check:outside
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -48,7 +93,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist
+          path: apps/site/dist
 
       - name: Deploy
         id: deployment

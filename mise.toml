@@ -1,7 +1,0 @@
-[tools]
-node = "26"
-pnpm = "11"
-
-[env]
-# No usage data leaves a machine that builds the site.
-ASTRO_TELEMETRY_DISABLED = "1"
