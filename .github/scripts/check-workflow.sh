@@ -25,6 +25,7 @@ grep -q 'ref: main' "$pages" || fail "the publishing workflow does not read the 
 grep -q 'persist-credentials: false' "$pages" || fail "the checkout keeps its credentials"
 grep -q 'TABLEURDB_REF:' "$pages" || fail "the publishing workflow does not name the release it publishes"
 grep -q 'path: apps/site/dist' "$pages" || fail "the publishing workflow does not upload the built site"
+grep -q 'check:outside' "$pages" || fail "the publishing workflow does not ask the addresses of other sites"
 grep -q 'workflow_dispatch:' "$pages" || fail "the publishing workflow cannot be started by hand"
 grep -Fq 'cron: "23 5 * * *"' "$pages" || fail "the morning publication is missing"
 grep -Fq 'cron: "17 * * * *"' "$pages" || fail "the hourly publication is missing"
